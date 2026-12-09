@@ -1,0 +1,125 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+
+const features = [
+  { title: 'Simple', text: 'Une structure claire, sans superflu. Chaque élément a sa raison d’être.' },
+  { title: 'Rapide', text: 'Du HTML statique généré par Astro, zéro JavaScript envoyé par défaut.' },
+  { title: 'Cohérent', text: 'Un design system basé sur des variables CSS, modifiable en un seul endroit.' },
+];
+---
+
+<Base title="Simple Website" description="Une homepage minimaliste construite avec Astro.">
+  <main>
+    <!-- Section 1 : Hero -->
+    <section class="section hero">
+      <div class="container hero__inner">
+        <span class="eyebrow">Bienvenue</span>
+        <h1>Moins de bruit,<br />plus de clarté.</h1>
+        <p class="hero__lead">
+          Une page d’accueil volontairement simple, pensée pour aller à l’essentiel.
+        </p>
+        <div class="hero__actions">
+          <Button href="#contact">Commencer</Button>
+          <Button href="#features" variant="secondary">En savoir plus</Button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2 : Features -->
+    <section id="features" class="section features">
+      <div class="container">
+        <span class="eyebrow">Pourquoi</span>
+        <h2 class="features__title">Trois principes</h2>
+        <ul class="features__grid">
+          {features.map((f, i) => (
+            <li class="card">
+              <span class="card__index">0{i + 1}</span>
+              <h3>{f.title}</h3>
+              <p>{f.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 3 : CTA -->
+    <section id="contact" class="section cta">
+      <div class="container cta__inner">
+        <h2>Prêt à démarrer ?</h2>
+        <p>Écrivez-nous, on vous répond rapidement.</p>
+        <Button href="mailto:hello@example.com">Nous contacter</Button>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<style>
+  /* Hero */
+  .hero__inner {
+    max-width: var(--container-narrow);
+    margin-inline: auto;
+    text-align: center;
+  }
+  .hero__lead {
+    margin-top: var(--space-6);
+    font-size: var(--text-lg);
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+    margin-top: var(--space-8);
+  }
+
+  /* Features */
+  .features {
+    background: var(--color-bg-subtle);
+    border-block: var(--border-width) solid var(--color-border);
+  }
+  .features__title {
+    margin-bottom: var(--space-12);
+  }
+  .features__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--space-6);
+    list-style: none;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-8);
+    background: var(--color-bg);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    transition: box-shadow var(--duration-base) var(--ease-out);
+  }
+  .card:hover {
+    box-shadow: var(--shadow-md);
+  }
+  .card__index {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--color-accent);
+  }
+
+  /* CTA */
+  .cta {
+    background: var(--color-bg-inverse);
+    color: var(--color-text-inverse);
+  }
+  .cta__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    text-align: center;
+  }
+  .cta p {
+    color: var(--color-text-subtle);
+    margin-bottom: var(--space-4);
+  }
+</style>
