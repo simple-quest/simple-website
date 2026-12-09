@@ -1,7 +1,8 @@
 import { defineConfig } from 'astro/config';
 
-// Staging sur GitHub Pages : https://simple-quest.github.io/simple-website/
+// Staging : https://simple-quest.github.io/simple-website/
+// Dev     : https://simple-quest.github.io/simple-website/dev/  (ASTRO_BASE=/simple-website/dev)
 export default defineConfig({
   site: 'https://simple-quest.github.io',
-  base: '/simple-website',
+  base: process.env.ASTRO_BASE ?? '/simple-website',
 });
